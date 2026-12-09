@@ -56,7 +56,7 @@ public class HTTPLocationResolverTest {
 	public void testDataHandleRemote() throws IOException, URISyntaxException {
 
 		String url =
-			"https://github.com/scijava/scijava-io-http/blob/master/src/test/resources/testfile?raw=true";
+			"https://github.com/scijava/scijava-io-http/blob/main/src/test/resources/testfile?raw=true";
 		final Location loc = new HTTPLocation(url);
 		final Location locResolved = resolver.resolve(url);
 

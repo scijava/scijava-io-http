@@ -135,7 +135,7 @@ public class HTTPHandleTest extends DataHandleTest {
 	@Test(timeout=15_000)
 	public void testRemoteReading() throws URISyntaxException, IOException {
 		DataHandle<Location> handle = dataHandleService.readBuffer(new HTTPLocation(
-			"https://github.com/scijava/scijava-io-http/raw/master/src/test/resources/testfile"));
+			"https://github.com/scijava/scijava-io-http/raw/main/src/test/resources/testfile"));
 
 		checkBasicReadMethods(handle, true);
 		checkEndiannessReading(handle);
