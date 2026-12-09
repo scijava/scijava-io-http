@@ -57,6 +57,8 @@ import org.junit.Test;
 import org.scijava.io.handle.DataHandle;
 import org.scijava.io.handle.DataHandleTest;
 import org.scijava.io.location.Location;
+import org.scijava.log.LogLevel;
+import org.scijava.log.LogService;
 
 /**
  * Tests {@link HTTPHandle}.
@@ -117,18 +119,29 @@ public class HTTPHandleTest extends DataHandleTest {
 			((HTTPLocation) createAuthServer()).getHttpUrl().newBuilder().password("")
 				.username("").build());
 
-		try (final DataHandle<? extends Location> handle = dataHandleService.create(
-			loc2))
-		{
-			assertEquals(getExpectedHandleType(), handle.getClass());
+		final LogService logService = dataHandleService.getContext().service(
+			LogService.class);
+		final int logLevel = logService.getLevel();
+		logService.setLevel(HTTPHandle.class.getName(), LogLevel.NONE);
+		try {
+			try (final DataHandle<? extends Location> handle = dataHandleService
+				.create(loc2))
+			{
+				assertEquals(getExpectedHandleType(), handle.getClass());
 
-			handle.length();
-			fail("Could read from handle with invalid auth");
-		}
-		catch (final IOException e) {
-			if (!e.getMessage().equals("HTTP connection failure, errorcode: 401")) {
-				fail("Wrong exception message: " + e.getMessage());
+				handle.length();
+				fail("Could read from handle with invalid auth");
 			}
+			catch (final IOException e) {
+				if (!e.getMessage().equals(
+					"HTTP connection failure, errorcode: 401"))
+				{
+					fail("Wrong exception message: " + e.getMessage());
+				}
+			}
+		}
+		finally {
+			logService.setLevel(HTTPHandle.class.getName(), logLevel);
 		}
 	}
 
