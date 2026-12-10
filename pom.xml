@@ -88,9 +88,6 @@
 		<license.copyrightOwners>SciJava developers.</license.copyrightOwners>
 
 		<okhttp.version>4.12.1</okhttp.version>
-
-		<!-- NB: Deploy releases to the SciJava Maven repository. -->
-		<releaseProfiles>sign,deploy-to-scijava</releaseProfiles>
 	</properties>
 
 	<dependencies>
